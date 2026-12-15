@@ -1,0 +1,66 @@
+[
+    {
+        "id":  "battle",
+        "title":  "Hunt On",
+        "file":  "assets/audio/battle.mp3",
+        "kind":  "battle"
+    },
+    {
+        "id":  "song1",
+        "title":  "Neon Talisman",
+        "file":  "assets/audio/album/song1.mp3",
+        "kind":  "battle",
+        "vocal":  true
+    },
+    {
+        "id":  "song2",
+        "title":  "Starlight Hunt",
+        "file":  "assets/audio/album/song2.mp3",
+        "kind":  "battle",
+        "vocal":  true
+    },
+    {
+        "id":  "song3",
+        "title":  "Dokkaebi Night",
+        "file":  "assets/audio/album/song3.mp3",
+        "kind":  "battle"
+    },
+    {
+        "id":  "song4",
+        "title":  "Moon Bow",
+        "file":  "assets/audio/album/song4.mp3",
+        "kind":  "battle"
+    },
+    {
+        "id":  "song5",
+        "title":  "Heart Barrier",
+        "file":  "assets/audio/album/song5.mp3",
+        "kind":  "battle",
+        "vocal":  true
+    },
+    {
+        "id":  "song6",
+        "title":  "Seoul Sprint",
+        "file":  "assets/audio/album/song6.mp3",
+        "kind":  "battle"
+    },
+    {
+        "id":  "boss",
+        "title":  "Demon King",
+        "file":  "assets/audio/boss.mp3",
+        "kind":  "boss"
+    },
+    {
+        "id":  "boss2",
+        "title":  "Crown of Horns",
+        "file":  "assets/audio/album/boss2.mp3",
+        "kind":  "boss"
+    },
+    {
+        "id":  "title",
+        "title":  "Star Hunters",
+        "file":  "assets/audio/title.mp3",
+        "kind":  "title",
+        "vocal":  true
+    }
+]
