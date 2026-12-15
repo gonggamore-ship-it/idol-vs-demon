@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f3d9f5">
+<title>아이돌 vs 데몬</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="currentColor"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0z" fill="currentColor"/><circle cx="17" cy="9" r="2.6" fill="currentColor" opacity=".6"/><path d="M15.5 14.2A5.5 5.5 0 0 1 22 20h-4.5" fill="currentColor" opacity=".6"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2 4 14h7l-1.5 8L20 10h-7z" fill="currentColor"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 2s6 5 6 11a6 6 0 0 1-12 0c0-3 2-5 2-5s.5 3 3 3c0-4 1-9 1-9z" fill="currentColor"/></symbol>
+  <symbol id="i-sword" viewBox="0 0 24 24"><path d="M14.5 3H21v6.5L10 20.5 3.5 14z" fill="currentColor" opacity=".9"/><path d="M3 21l3-3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z" fill="currentColor"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V6.2l11-2.6v11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="6.4" cy="17.6" rx="3.1" ry="2.5" fill="currentColor"/><ellipse cx="17.4" cy="15" rx="3.1" ry="2.5" fill="currentColor"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="4" rx="1.2" fill="currentColor"/><path d="M5 13h14v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20.5z" fill="currentColor" opacity=".75"/><path d="M12 9v13" stroke="#fff" stroke-width="2"/><path d="M12 9C10 4.5 6 4.5 6.5 7.2 7 9 12 9 12 9zm0 0c2-4.5 6-4.5 5.5-1.8C17 9 12 9 12 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m19.5 1.5.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="currentColor"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="7" y="2.5" width="13" height="17" rx="2.2" fill="currentColor" opacity=".55" transform="rotate(10 13.5 11)"/><rect x="3.5" y="4" width="13" height="17.5" rx="2.2" fill="currentColor"/><path d="M10 15.6s-3.3-2-3.3-4.3a1.9 1.9 0 0 1 3.3-1.2 1.9 1.9 0 0 1 3.3 1.2c0 2.3-3.3 4.3-3.3 4.3z" fill="#fff"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8.5-5.3-8.5-11.2A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 3.2C20.5 15.7 12 21 12 21z" fill="currentColor"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5V14a2 2 0 0 0 0-4z" fill="currentColor"/><path d="M15 7v10" stroke="#fff" stroke-width="1.6" stroke-dasharray="1.7 1.5"/></symbol>
+  <symbol id="i-mission" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="18.5" rx="2.6" fill="currentColor"/><rect x="8.5" y="1.8" width="7" height="4" rx="1.6" fill="currentColor" stroke="#fff" stroke-width="1.4"/><path d="m7.3 11 1.6 1.6 3-3M7.3 16.6l1.6 1.6 3-3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11.4h3M14 17h3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3c5 0 9 3.3 9 7.4s-4 7.4-9 7.4c-.9 0-1.8-.1-2.6-.3L5 20l.9-3.9C4.1 14.8 3 12.7 3 10.4 3 6.3 7 3 12 3z" fill="currentColor"/><circle cx="8.3" cy="10.5" r="1.3" fill="#fff"/><circle cx="12" cy="10.5" r="1.3" fill="#fff"/><circle cx="15.7" cy="10.5" r="1.3" fill="#fff"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4.5 7h3l1.6-2.2h5.8L16.5 7h3A1.5 1.5 0 0 1 21 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-10A1.5 1.5 0 0 1 4.5 7z" fill="currentColor"/><circle cx="12" cy="13.3" r="4.2" fill="#fff"/><circle cx="12" cy="13.3" r="2.5" fill="currentColor"/><circle cx="18" cy="9.8" r="1" fill="#fff"/></symbol>
+  <symbol id="i-mic"viewBox="0 0 24 24"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+<div id="wrap">
+  <canvas id="game"></canvas>
+
+  <!-- 로비: 파스텔 배경 + 메인 캐릭터 + 흰 카드 UI -->
+  <div id="title" class="overlay lobby">
+    <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+    <div class="sparkles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <!-- 센터 멤버 + 스포트라이트 / 하트 / 응원봉: 코드로 그리는 로비 캔버스 (탭하면 반응) -->
+    <canvas id="lobbyFx" class="lobbyfx" aria-label="센터 멤버"></canvas>
+
+    <div class="profile">
+      <div class="lv"><small>STAGE</small><b id="lvStage">1</b></div>
+      <div class="pinfo">
+        <div class="pname">STAR HUNTERS<em id="lbTitle" class="ttlbadge hidden"></em></div>
+        <div class="cur">
+          <span class="cp"><svg class="ic pink"><use href="#i-heart"/></svg><b id="heartText">0</b></span>
+          <span class="cp"><svg class="ic gold"><use href="#i-star"/></svg><b id="bestStage">-</b></span>
+          <span class="cp"><svg class="ic"><use href="#i-users"/></svg><b id="memText">5</b></span>
+          <button id="fansPill" class="cp fanp" aria-label="주간 음악방송 차트">👥 <b id="fanText">0</b> 팬</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="rail">
+      <button id="btnSound" class="rb" aria-label="소리"><svg><use href="#i-sound"/></svg><span class="tag" id="soundTag">ON</span></button>
+      <button id="btnFull" class="rb" aria-label="전체화면"><svg><use href="#i-full"/></svg><span class="tag">FULL</span></button>
+      <button id="btnMembers" class="rb" aria-label="멤버"><svg><use href="#i-users"/></svg><span class="tag">MEMBER</span><i class="dot"></i></button>
+      <button id="btnAlbum" class="rb" aria-label="앨범"><svg><use href="#i-music"/></svg><span class="tag">ALBUM</span></button>
+      <button id="btnGacha" class="rb" aria-label="뽑기"><svg><use href="#i-gift"/></svg><span class="tag">GACHA</span><i class="dot"></i></button>
+      <button id="btnCards" class="rb" aria-label="포카 앨범"><svg><use href="#i-card"/></svg><span class="tag">CARDS</span><i class="dot"></i></button>
+      <button id="btnMission" class="rb" aria-label="미션"><svg><use href="#i-mission"/></svg><span class="tag">MISSION</span><i class="dot"></i></button>
+      <button id="btnTalk" class="rb" aria-label="톡"><svg><use href="#i-chat"/></svg><span class="tag">TALK</span><b class="tcnt hidden">0</b></button>
+      <button id="btnStudio" class="rb" aria-label="포토 스튜디오"><svg><use href="#i-camera"/></svg><span class="tag">STUDIO</span></button>
+      <button id="btnSns" class="rb" aria-label="팬스타그램"><svg><use href="#i-heart"/></svg><span class="tag">SNS</span><i class="dot"></i></button>
+      <button id="btnLounge" class="rb" aria-label="숙소 라운지"><span class="rbemo">🛋</span><span class="tag">LOUNGE</span></button>
+      <!-- TASK U: 연습실 (아령 아이콘 인라인 SVG) -->
+      <button id="btnPractice" class="rb" aria-label="연습실"><svg viewBox="0 0 24 24"><rect x="1.5" y="8" width="3.2" height="8" rx="1.2" fill="currentColor"/><rect x="4.9" y="5.5" width="3.6" height="13" rx="1.4" fill="currentColor"/><rect x="8.5" y="10.6" width="7" height="2.8" rx="1.2" fill="currentColor" opacity=".7"/><rect x="15.5" y="5.5" width="3.6" height="13" rx="1.4" fill="currentColor"/><rect x="19.3" y="8" width="3.2" height="8" rx="1.2" fill="currentColor"/></svg><span class="tag">PRACTICE</span><i class="dot"></i></button>
+      <!-- TASK W: 스케줄 (클립보드 + 체크 인라인 SVG). 숫자 = 끝난 스케줄, 빨간 점 = 빈 슬롯 -->
+      <button id="btnSched" class="rb" aria-label="스케줄"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="8" y="2" width="8" height="4.4" rx="1.6" fill="currentColor"/><path d="M8 12.5l2.6 2.6L16.2 9.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 18.4h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg><span class="tag">SCHEDULE</span><b class="tcnt hidden">0</b><i class="dot"></i></button>
+    </div>
+
+    <div class="cards">
+      <div class="ecard main">
+        <span class="eic"><svg><use href="#i-sword"/></svg></span>
+        <span class="et"><b>데몬 헌트</b><small id="lbBoss">보스: 데몬 킹</small></span>
+        <span class="timer">EVENT!</span>
+        <button id="lbPick" class="lbpick hidden" aria-label="이번 주 픽업 뽑기"><img id="lbPickP" alt=""><b>PICK UP</b><span id="lbPickT"></span></button>
+      </div>
+      <!-- TASK V: 기간 한정 이벤트 배너 카드 (업그레이드 카드 위, 누르면 #event) -->
+      <button id="lbEvent" class="ecard evlb hidden" aria-label="기간 한정 이벤트">
+        <span class="eic evic"><canvas id="lbEventIc" width="88" height="88"></canvas></span>
+        <span class="et"><b id="lbEventN">이벤트</b><small id="lbEventS"></small></span>
+        <span class="timer" id="lbEventT"></span><i class="evdot"></i>
+      </button>
+      <button id="lbMembers" class="ecard">
+        <span class="eic"><svg><use href="#i-users"/></svg></span>
+        <span class="et"><b>멤버 +3</b><small id="lbMembersL"></small></span>
+        <span class="timer" id="lbMembersC"></span>
+      </button>
+      <button id="lbPower" class="ecard">
+        <span class="eic"><svg><use href="#i-fire"/></svg></span>
+        <span class="et"><b>파워 +20%</b><small id="lbPowerL"></small></span>
+        <span class="timer" id="lbPowerC"></span>
+      </button>
+      <button id="lbRate" class="ecard">
+        <span class="eic"><svg><use href="#i-bolt"/></svg></span>
+        <span class="et"><b>연사 +12%</b><small id="lbRateL"></small></span>
+        <span class="timer" id="lbRateC"></span>
+      </button>
+      <!-- TASK L: 오늘 생일인 보유 멤버 (누르면 프로필 → 생일 선물) -->
+      <button id="lbBday" class="lbbday hidden" aria-label="오늘 생일인 멤버"><img id="lbBdayP" alt=""><span id="lbBdayT"></span></button>
+      <!-- TASK U: 시즌 2 오픈 배지 (한 번, 누르면 메인 스토리 목록의 SEASON 2 구분선으로) -->
+      <button id="lbS2" class="lbs2 hidden" aria-label="시즌 2 메인 스토리 열기"><b>SEASON 2</b><span>은빛 달의 분실물 센터 오픈!</span></button>
+    </div>
+
+    <div class="logo">
+      <span class="chip">K-POP</span>
+      <div class="l1">IDOL</div>
+      <div class="l2">vs Demons</div>
+    </div>
+
+    <button id="nowPlaying" class="nowp" aria-label="앨범 열기"><span class="nn">♪</span><b id="nowTitle">Star Hunters</b></button>
+    <div class="howto">드래그로 이동 · 무기는 자동 공격 · <b>×2</b> 게이트를 노려라!</div>
+    <button id="btnStart" class="start" disabled>
+      <span class="pic"><svg><use href="#i-play"/></svg></span>
+      <span class="st"><b id="btnStartMain">LOADING</b><small id="btnStartSub">STAGE 01</small></span>
+    </button>
+    <button id="btnLive" class="livebtn" aria-label="라이브 무대"><svg><use href="#i-mic"/></svg><span><b>LIVE</b><small>리듬</small></span></button>
+    <!-- TASK M: 월드 투어 지도 (LIVE 버튼 바로 위) -->
+    <button id="btnTour" class="tourbtn" aria-label="월드 투어"><span class="tglobe">🌏</span><b>WORLD TOUR</b></button>
+    <!-- TASK N: 팬사인회 (오늘 센터) + 남은 응모권 -->
+    <button id="lbSign" class="lbsign" aria-label="팬사인회"><img id="lbSignP" alt=""><b>FAN SIGN</b><span id="lbSignN">🎫0</span></button>
+    <!-- TASK Q: 단독 콘서트 (FAN SIGN 아래). 잠기면 흰 알약 + 🔒 -->
+    <button id="btnConcert" class="lbconcert" aria-label="단독 콘서트"><span class="ccmic">🎤</span><b>CONCERT</b><span id="btnConcertN">🎫0</span></button>
+    <!-- TASK X: 컴백 프로젝트 상태 (FAN SIGN 위). 컴백 준비 n/3 / 쇼케이스 가능! / 이번 주 컴백 완료 -->
+    <button id="lbCb" class="lbcb" aria-label="컴백 프로젝트"><span class="cbdisc">💿</span><b>COMEBACK</b><span id="lbCbT">컴백 준비 0/3</span></button>
+    <!-- TASK Y: 연말 시상식 (12/1 ~ 1/7 만 보임). 안내 줄 (.howto) 자리에 들어감 → 로고 / 카드 / START 와 안 겹침 -->
+    <button id="lbAw" class="lbaw hidden" aria-label="STAR AWARDS 연말 시상식"><span class="awcup">🏆</span><b id="lbAwN">STAR AWARDS</b><span id="lbAwT">참석하기</span></button>
+
+    <!-- 센터 이름표 (센터 바뀌면 통 튀어나옴) + 탭 말풍선 + 바뀔 때 흰 번쩍 -->
+    <div id="namePlate" class="nplate"><em id="npUnit"></em><b id="npName"></b><small id="npStars"></small></div>
+    <div id="lobbySay" class="say hidden"><b></b><small></small></div>
+    <div id="lobbyFlash" class="lflash"></div>
+  </div>
+
+  <!-- 멤버 창: 유닛별 50명 초상화 카드 (스크롤), 누르면 센터 멤버 / 미보유 뽑기 멤버는 뽑기 창 -->
+  <div id="members" class="overlay hidden">
+    <div class="card wide">
+      <div class="ribbon">MEMBERS</div>
+      <div class="mtop"><b id="memOwned">보유 0/50</b><span id="memBonus" class="bpill">센터 보너스 +15%</span></div>
+      <div id="memBday" class="bdrow hidden"><b>다가오는 생일</b><div id="memBdayList" class="bdlist"></div></div>
+      <div class="tip">멤버를 누르면 프로필 · 센터는 프로필에서 골라요</div>
+      <div id="memberList" class="mlist"></div>
+      <button id="btnMembersClose" class="btn sub">닫기</button>
+    </div>
+  </div>
+
+  <!-- 뽑기 창 (STAR AUDITION) -->
+  <div id="gacha" class="overlay hidden">
+    <div class="card wide gcard">
+      <div class="ribbon">STAR AUDITION</div>
+      <div id="gPickup" class="gpickup hidden">
+        <div class="gpu-art"><img id="gpuImg" alt=""></div>
+        <div class="gpu-txt">
+          <span class="gpu-rib">PICK UP</span>
+          <span class="gpu-unit" id="gpuUnit"></span>
+          <span class="gpu-name" id="gpuName"></span>
+          <span class="gpu-wpn" id="gpuWpn"></span>
+          <span class="gpu-rate" id="gpuRate"></span>
+          <span class="gpu-left" id="gpuLeft"></span>
+        </div>
+      </div>
+      <div id="gBanner" class="gbanner"></div>
+      <div class="grates"><em class="r-SSR">SSR 5%</em><em class="r-SR">SR 20%</em><em class="r-R">R 75%</em></div>
+      <div class="tip">10회 뽑기는 SR 이상 1명 확정 · 중복은 ★각성 (5★ 이후 하트)</div>
+      <div class="gpity" id="gPity">SSR 확정까지 50회</div>
+      <div class="wallet">보유 <svg class="ic pink"><use href="#i-heart"/></svg> <b id="gHearts">0</b></div>
+      <div class="gbtns">
+        <button id="gPull1" class="btn gpull">1회 ♥100</button>
+        <button id="gPull10" class="btn gpull">10회 ♥900</button>
+      </div>
+      <button id="btnGachaClose" class="btn sub">닫기</button>
+    </div>
+    <!-- 결과 연출 (탭하면 전부 공개) -->
+    <div id="gReveal" class="greveal hidden">
+      <div id="gCards" class="gcards"></div>
+      <div id="gNew" class="newbox hidden"></div>
+      <div id="gEnd" class="gend hidden">
+        <button id="gAgain" class="btn">다시 뽑기</button>
+        <button id="gClose2" class="btn sub">닫기</button>
+      </div>
+      <div class="gskip">탭하면 전부 공개</div>
+    </div>
+    <!-- SSR 영상 (assets/video/ssr/<id>.webm 있을 때만, 탭하면 건너뜀) -->
+    <div id="gVideo" class="gvideo hidden"><video muted playsinline preload="auto"></video><span class="gskip">탭해서 건너뛰기</span></div>
+    <!-- SSR 컷인 (영상 없을 때 코드로 그림, 탭하면 건너뜀) -->
+    <div id="gCut" class="gcut hidden"><canvas id="gCutCv" aria-label="SSR 컷인"></canvas></div>
+    <div id="gFlash" class="gflash"></div>
+  </div>
+
+  <!-- 멤버 프로필 시트 -->
+  <div id="profile" class="overlay sheetbg hidden">
+    <div class="card wide psheet">
+      <div class="ribbon">PROFILE</div>
+      <div class="ptop">
+        <div id="pfArt" class="pfart"><img alt=""><video id="pfVid" class="pfvid hidden" muted loop playsinline preload="none"></video><em class="rbadge"></em><span id="pfChoi" class="choi hidden">최애</span></div>
+        <div class="pfinfo">
+          <small id="pfUnit" class="pfunit"></small>
+          <b id="pfName" class="pfname"></b>
+          <small id="pfEn" class="pfen"></small>
+          <small id="pfBday" class="pfbday"></small>
+          <div id="pfStars" class="stars"></div>
+          <div class="pfrow"><i id="pfDot"></i><span id="pfWeapon"></span></div>
+          <div id="pfBonus" class="bpill"></div>
+          <button id="pfStory" class="spill">📖 유닛 스토리</button>
+          <div class="pfspills"><button id="pfDisco" class="spill pfdisco">💿 디스코그래피</button><button id="pfCab" class="spill pfcab">🏆 진열장</button><button id="pfOnAir" class="spill pfonair">📡 라이브</button></div>
+          <div class="aff">
+            <div class="affh"><b>호감도 <span id="pfLv">Lv.1</span></b><small id="pfPts"></small></div>
+            <div class="affbar"><i id="pfBar"></i></div>
+            <div id="pfBurst" class="hburst"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+      <!-- TASK T: PROFILE 소개 카드 (접힘 2줄 → 더 보기) -->
+      <div id="pfBio" class="pfbio hidden">
+        <div class="pfbioh"><b>PROFILE</b><button id="pfBioMore" class="pfbiomore" aria-expanded="false" aria-controls="pfBioBody">더 보기 ›</button></div>
+        <div id="pfBioBody" class="pfbiobody">
+          <p id="pfBioHook" class="pfbiohook"></p>
+          <div class="pfbiorow"><em>무대 위</em><span id="pfBioStage"></span></div>
+          <div class="pfbiorow"><em>무대 밖</em><span id="pfBioOff"></span></div>
+          <div class="pfbiorow"><em>시그니처</em><span id="pfBioMove"></span></div>
+          <div id="pfBioLine" class="pfbioq"></div>
+        </div>
+      </div>
+      <!-- TASK U: 능력치 레이더 (코드로 그림, 유닛 색) -->
+      <div class="pfstatbox"><canvas id="pfStats" class="pfstats" width="880" height="280" aria-label="능력치"></canvas></div>
+      <div class="vlines" id="pfLines"></div>
+      <div class="pcslots" id="pfCards"></div>
+      <button id="pfBdayGift" class="btn bdgift hidden">🎂 생일 선물 받기</button>
+      <div class="pbtns pfplay">
+        <button id="pfSign" class="btn signbtn">팬사인회 🎫0</button>
+        <button id="pfPhoto" class="btn photobtn">📸 포토</button>
+        <button id="pfPractice" class="btn pracbtn">연습하기</button>
+      </div>
+      <div class="pbtns">
+        <button id="pfCenter" class="btn">센터로 세우기</button>
+        <button id="pfGift" class="btn gift">선물하기 ♥50</button>
+      </div>
+      <button id="pfClose" class="btn sub">닫기</button>
+    </div>
+    <canvas id="bdConf" class="bdconf hidden" aria-hidden="true"></canvas>
+  </div>
+
+  <!-- 포카 앨범 -->
+  <div id="cards" class="overlay sheetbg hidden">
+    <div class="card wide">
+      <div class="ribbon">PHOTO CARDS</div>
+      <div class="mtop"><b id="pcOwned">0/150</b><span class="bpill">호감도 Lv.3 · 6 · 10 / 뽑기 3%</span></div>
+      <div id="pcList" class="mlist pclist"></div>
+      <button id="btnCardsClose" class="btn sub">닫기</button>
+    </div>
+  </div>
+
+  <!-- 포카 크게 보기 (포인터 따라 3D 기울기 + 홀로 빛) -->
+  <div id="pcView" class="overlay pcview hidden">
+    <div id="pcTilt" class="pctilt"><canvas id="pcBig"></canvas><span class="pcshine"></span><span class="pcholo"></span></div>
+    <div id="pcCap" class="pccap"></div>
+  </div>
+
+  <!-- 뮤직비디오 플레이어 -->
+  <div id="mv" class="overlay sheetbg hidden">
+    <div class="card wide">
+      <div class="ribbon">MUSIC VIDEO</div>
+      <div id="mvTitle" class="h"></div>
+      <video id="mvVideo" class="mvvideo" controls playsinline></video>
+      <button id="mvClose" class="btn sub">닫기</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- 앨범 창: 곡 목록, 누르면 로비 곡으로 바로 재생 -->
+  <div id="album" class="overlay hidden">
+    <div class="card wide">
+      <div class="ribbon">ALBUM</div>
+      <div id="albumList" class="alist"></div>
+      <!-- TASK AB: 내가 찍은 MV (썸네일은 보일 때만 움직임, 탭 = 다시 보기) -->
+      <div id="albEditsBox" class="albedits">
+        <div class="aeh"><b>🎬 내 MV</b><small id="albEditsN">0/12</small><button id="albDirector" class="aedir">🎬 감독 모드</button></div>
+        <div id="albEdits" class="aerow"></div>
+      </div>
+      <button id="btnMainStory" class="btn mstory">📖 메인 스토리</button>
+      <button id="btnDisco" class="btn mstory disco">💿 디스코그래피</button>
+      <button id="btnAlbumClose" class="btn sub">닫기</button>
+    </div>
+  </div>
+
+  <!-- 출석 체크 (그날 첫 로비에서 자동, 7일 반복) -->
+  <div id="attend" class="overlay sheetbg hidden">
+    <div class="card wide">
+      <div class="ribbon">출석 체크</div>
+      <div id="attInfo" class="tip"></div>
+      <div id="attGrid" class="agrid"></div>
+      <div id="attMsg" class="attmsg"></div>
+      <button id="attClose" class="btn sub">닫기</button>
+    </div>
+  </div>
+
+  <!-- 미션: 일일 / 업적 / 출석 -->
+  <div id="mission" class="overlay sheetbg hidden">
+    <div class="card wide">
+      <div class="ribbon">MISSION</div>
+      <div id="misTabs" class="mtabs">
+        <button data-tab="daily">일일 미션<i class="dot"></i></button>
+        <button data-tab="achv">업적<i class="dot"></i></button>
+        <button data-tab="att">출석<i class="dot"></i></button>
+      </div>
+      <div class="mtop"><small id="misSub" class="tip"></small><span class="wallet">보유 <svg class="ic pink"><use href="#i-heart"/></svg> <b id="misHearts">0</b></span></div>
+      <div id="misList" class="mislist"></div>
+      <button id="misClose" class="btn sub">닫기</button>
+    </div>
+  </div>
+
+  <!-- 주간 음악방송 차트 + 트로피 선반 -->
+  <div id="chart" class="overlay sheetbg hidden">
+    <div class="card wide">
+      <div class="ribbon">MUSIC SHOW CHART</div>
+      <div id="chWeek" class="chweek"></div>
+      <div id="chList" class="chlist"></div>
+      <div class="shelfbox"><small>트로피 선반</small><div id="chShelf" class="shelf"></div></div>
+      <!-- TASK S: 음악방송 출연 -->
+      <button id="chShow" class="btn chshow">📺 음악방송 출연</button>
+      <button id="chClose" class="btn sub">닫기</button>
+    </div>
+  </div>
+
+  <!-- 1위 트로피 컷인 -->
+  <div id="trophy" class="overlay trophy hidden">
+    <div id="trConf" class="trconf"></div>
+    <div class="trin">
+      <div id="trBig" class="trbig">1위!</div>
+      <div id="trArt" class="trart"><img id="trImg" alt=""><span class="trcup">🏆</span></div>
+      <b id="trName" class="trname"></b>
+      <div id="trMsg" class="trmsg"></div>
+      <button id="trClose" class="btn">닫기</button>
+    </div>
+  </div>
+
+  <!-- 라이브 무대: 곡 고르기 -->
+  <div id="liveSel" class="overlay sheetbg hidden">
+    <div class="card wide">
+      <div class="ribbon">LIVE STAGE</div>
+      <div class="tip">노트가 선에 닿을 때 레인을 탭 · 키보드 D F J K</div>
+      <div id="liveDiff" class="diffrow" role="radiogroup" aria-label="난이도"></div>
+      <!-- TASK Q: 단독 콘서트 카드 -->
+      <button id="liveConcert" class="lccard"><span class="lcic">🎤</span><span class="lct"><b>SOLO CONCERT</b><small id="lcSub"></small></span><em>GO ›</em></button>
+      <!-- TASK S: 음악방송 카드 (오늘 상태) -->
+      <button id="liveShow" class="lccard lcshow"><span class="lcic">📺</span><span class="lct"><b>MUSIC SHOW</b><small id="lsSub"></small></span><em>ON AIR ›</em></button>
+      <!-- TASK X: 컴백 프로젝트 카드 (이번 주 상태) -->
+      <button id="btnCb" class="lccard lccb"><span class="lcic">💿</span><span class="lct"><b>COMEBACK</b><small id="btnCbSub"></small></span><em>PLAN ›</em></button>
+      <!-- TASK Y: 연말 시상식 카드 (시상식 기간에만) -->
+      <button id="liveAwards" class="lccard lcaw hidden"><span class="lcic">🏆</span><span class="lct"><b>STAR AWARDS</b><small id="laSub"></small></span><em>GO ›</em></button>
+      <!-- TASK AA: STAR 체육대회 카드 (오늘 상태) -->
+      <button id="liveSports" class="lccard lcsp"><span class="lcic">🏅</span><span class="lct"><b>STAR SPORTS DAY</b><small id="lsSpSub"></small></span><em>GO ›</em></button>
+      <!-- TASK AB: STAR DIRECTOR 카드 (MV 직접 찍기) -->
+      <button id="liveDirector" class="lccard lcdir"><span class="lcic">🎬</span><span class="lct"><b>STAR DIRECTOR · MV 직접 찍기</b><small id="ldSub"></small></span><em>ACTION ›</em></button>
+      <div id="liveList" class="alist livelist"></div>
+      <div class="syncrow"><b>싱크 조절</b><button id="syncM" class="sbtn" aria-label="싱크 빠르게">−</button><span id="syncV">0ms</span><button id="syncP" class="sbtn" aria-label="싱크 늦게">+</button><small>+ 쪽 = 노트가 늦게</small></div>
+      <button id="liveSelClose" class="btn sub">닫기</button>
+    </div>
+  </div>
+
+  <!-- 라이브 결과 -->
+  <div id="liveRes" class="overlay sheetbg hidden">
+    <div class="card">
+      <div class="ribbon">LIVE CLEAR!</div>
+      <div class="lrhead"><em id="lrDiff" class="dpill d-normal">NORMAL</em><div id="lrSong" class="lrsong"></div></div>
+      <div class="lrtop"><b id="lrRank" class="lrank">S</b><div class="lrsc"><small>SCORE</small><b id="lrScore">0</b><em id="lrBest" class="hidden">NEW BEST!</em></div></div>
+      <div class="stats">
+        <div class="stat"><small>MAX COMBO</small><b id="lrCombo">0</b></div>
+        <div class="stat pink"><small>PERFECT</small><b id="lrP">0</b></div>
+        <div class="stat"><small>GREAT</small><b id="lrG">0</b></div>
+        <div class="stat"><small>MISS</small><b id="lrM">0</b></div>
+      </div>
+      <div id="lrFc" class="newsong hidden">FULL COMBO!</div>
+      <div id="lrUnlock" class="newsong unlockline hidden"></div>
+      <div id="lrFans" class="fanrow"></div>
+      <div id="lrRew" class="newaff"></div>
+      <div id="lrPrac" class="pracline hidden"></div>
+      <div id="lrEvent" class="evline hidden"></div>
+      <!-- TASK M: 투어 공연일 때만 (도시 · ★ / 목표 달성 여부 / 보상 + 다음 공연 · 투어 맵) -->
+      <div id="lrTour" class="lrtour hidden">
+        <div class="lrth"><b id="lrTourT"></b><em id="lrTourG" class="tgres"></em></div>
+        <small id="lrTourRew"></small>
+        <div class="pbtns"><button id="lrNext" class="btn">다음 공연</button><button id="lrMap" class="btn sub">투어 맵</button></div>
+      </div>
+      <div class="pbtns"><button id="lrAgain" class="btn">다시 하기</button><button id="lrClose" class="btn sub">닫기</button></div>
+    </div>
+  </div>
+
+  <!-- TASK N: 팬사인회 결과 -->
+  <div id="signRes" class="overlay sheetbg hidden">
+    <div class="card">
+      <div class="ribbon">FAN SIGN</div>
+      <div id="srName" class="srname"></div>
+      <div class="lrtop"><b id="srRank" class="lrank">S</b><div class="lrsc"><small>CORRECT</small><b id="srCorrect">0/0</b></div></div>
+      <div class="stats">
+        <div class="stat pink"><small>BEST COMBO</small><b id="srCombo">0</b></div>
+        <div class="stat"><small>MISS</small><b id="srMiss">0</b></div>
+      </div>
+      <div id="srPc" class="newsong hidden"></div>
+      <div id="srRew" class="newaff"></div>
+      <div class="pbtns"><button id="srAgain" class="btn">한 번 더</button><button id="srClose" class="btn sub">닫기</button></div>
+    </div>
+  </div>
+
+  <!-- TASK U: 연습실 레슨 고르기 (멤버 + 레슨 칩 3개) -->
+  <div id="practiceSel" class="overlay sheetbg hidden">
+    <div class="card pscard">
+      <div class="ribbon">PRACTICE ROOM</div>
+      <div id="psMember" class="psmember"><img alt=""><span class="psmt"><small></small><b></b><em></em></span></div>
+      <div class="tip">레슨 하나를 골라요 · 약 20초 · 키보드 / 탭 둘 다 OK</div>
+      <div id="psLessons" class="pslessons">
+        <button class="pschip on" data-lesson="vocal"><i>🎤</i><b>보컬</b><small>누르고 있기 · 띠 안에 머물기</small></button>
+        <button class="pschip" data-lesson="dance"><i>💃</i><b>댄스</b><small>←↑↓→ 순서 따라 하기</small></button>
+        <button class="pschip" data-lesson="visual"><i>📸</i><b>표정</b><small>신호에 맞는 얼굴 · 연속이면 매력</small></button>
+      </div>
+      <div class="pbtns"><button id="psGo" class="btn">연습 시작</button></div>
+      <button id="psClose" class="btn sub">닫기</button>
+    </div>
+  </div>
+
+  <!-- TASK U: 연습 결과 -->
+  <div id="practiceRes" class="overlay sheetbg hidden">
+    <div class="card prcard">
+      <div class="ribbon">PRACTICE</div>
+      <div id="prLvBurst" class="prlvburst hidden" aria-live="polite"></div>
+      <div id="prName" class="srname"></div>
+      <div class="lrtop"><b id="prRank" class="lrank">S</b><div class="lrsc"><small id="prLesson">VOCAL</small><b id="prScore">0%</b></div></div>
+      <div id="prGain" class="prgain"></div>
+      <div id="prLine" class="prline"></div>
+      <div id="prRew" class="newaff"></div>
+      <div class="pbtns"><button id="prAgain" class="btn">한 번 더</button><button id="prClose" class="btn sub">닫기</button></div>
+    </div>
+  </div>
+
+  <!-- TASK V: 기간 한정 이벤트 시트 (배너는 코드 그림 / 보상 트랙 / 스토리 / 랭킹) -->
+  <div id="event" class="overlay sheetbg hidden">
+    <div class="card evcard">
+      <div class="ribbon">LIMITED EVENT</div>
+      <canvas id="evBanner" class="evbanner" width="880" height="360" aria-label="이벤트 배너"></canvas>
+      <div class="evhead"><span id="evTime" class="evtime"></span><em id="evBonus" class="evbonus"></em></div>
+      <div class="evpt"><small>EVENT POINT</small><b id="evPt">0</b><span id="evNext"></span></div>
+      <div id="evTrack" class="evtrack"><div class="evbar"><i id="evFill"></i></div><div id="evTiers" class="evtiers"></div></div>
+      <div id="evTierInfo" class="evtierinfo"></div>
+      <button id="evClaim" class="btn">보상 받기</button>
+      <div class="evsec"><b>📖 이벤트 스토리</b><small>첫 감상 ♥100 · 호감도 +3</small></div>
+      <div id="evStory" class="evstory"></div>
+      <div class="evsec"><b>🏆 이벤트 랭킹</b><small id="evRankMe"></small></div>
+      <div id="evRank" class="evrank"></div>
+      <div id="evRankRew" class="evrankrew"></div>
+      <div class="tip">LIVE · 콘서트 · 음악방송 · 팬사인회 · 연습 · 스케줄 · 스테이지 클리어로 포인트를 모아요</div>
+      <button id="evClose" class="btn sub">닫기</button>
+    </div>
+  </div>
+
+  <!-- TASK W: 스케줄 시트 (슬롯 카드 / 잡 + 멤버 고르기). 진짜 시간이라 게임을 꺼도 흘러감 -->
+  <div id="sched" class="overlay sheetbg hidden">
+    <div class="card wide schcard">
+      <div class="ribbon">SCHEDULE</div>
+      <div id="schMain" class="schmain">
+        <div class="evsec"><b>📅 스케줄 보내기</b><small id="schInfo"></small></div>
+        <div id="schSlots" class="schslots"></div>
+        <button id="schAll" class="btn hidden">모두 받기</button>
+        <div class="tip">게임을 꺼도 시간이 흘러요 · 📣 응원하기 = 전체 시간 10% 단축 (한 번)</div>
+      </div>
+      <div id="schPick" class="schpick hidden">
+        <div class="evsec"><b>① 스케줄 고르기</b><small id="schPickSlot"></small></div>
+        <div id="schJobs" class="schjobs"></div>
+        <div class="evsec"><b>② 멤버 고르기</b><small id="schMemInfo"></small></div>
+        <div id="schMems" class="schmems"></div>
+        <div class="pbtns"><button id="schBack" class="btn sub">뒤로</button><button id="schGo" class="btn">보내기</button></div>
+      </div>
+      <button id="schClose" class="btn sub">닫기</button>
+    </div>
+  </div>
+
+  <!-- TASK W: 스케줄 결과 (장면은 코드 그림, 1초 단위가 아니라 rAF 로 움직임) -->
+  <div id="schRes" class="overlay sheetbg hidden">
+    <div class="card schrcard">
+      <div class="ribbon">SCHEDULE</div>
+      <canvas id="schrPic" class="schrpic" width="480" height="300" aria-label="스케줄 장면"></canvas>
+      <div id="schrName" class="srname"></div>
+      <div id="schrGrade" class="schrgrade"></div>
+      <div id="schrLine" class="prline"></div>
+      <div id="schrRew" class="newaff"></div>
+      <div class="pbtns"><button id="schrNext" class="btn hidden">다음 결과</button><button id="schrClose" class="btn sub">닫기</button></div>
+    </div>
+  </div>
+
+  <!-- TASK X: 컴백 프로젝트 기획 시트 (라인업 / 컨셉 / 타이틀곡 / 앨범 이름 → 준비 체크리스트 → 쇼케이스) -->
+  <div id="cbPlan" class="overlay sheetbg hidden">
+    <div class="card wide cbcard">
+      <div class="ribbon">COMEBACK</div>
+      <div class="cctop"><b id="cbWeek">이번 주 컴백</b><small id="cbState"></small></div>
+      <div id="cbEdit" class="cbedit">
+        <div class="evsec"><b>① 라인업</b><small id="cbLineInfo"></small></div>
+        <div id="cbLineup" class="cblineup"></div>
+        <div id="cbMems" class="schmems cbmems"></div>
+        <div class="evsec"><b>② 컨셉</b><small id="cbConInfo"></small></div>
+        <div id="cbConcepts" class="cbconcepts"></div>
+        <div class="evsec"><b>③ 타이틀곡</b><small>해금된 곡 중 하나</small></div>
+        <div id="cbSongs" class="ccsongs cbsongs"></div>
+        <div class="evsec"><b>④ 앨범 이름</b><small id="cbRollInfo"></small></div>
+        <div class="cbname"><b id="cbName"></b><button id="cbRoll" class="cbroll">🎲 다시 뽑기</button></div>
+        <div class="pbtns"><button id="cbEditBack" class="btn sub hidden">취소</button><button id="cbGo" class="btn">기획 확정</button></div>
+      </div>
+      <div id="cbPrepBox" class="cbprepbox hidden">
+        <div class="cbsum">
+          <canvas id="cbJk" class="cbjk" width="240" height="240" aria-label="앨범 재킷"></canvas>
+          <div class="cbsumt"><small id="cbSumCon"></small><b id="cbSumName"></b><span id="cbSumSong"></span><div id="cbSumLine" class="cbfaces"></div></div>
+        </div>
+        <div id="cbPrepHead" class="evsec"><b>준비 체크리스트</b><small id="cbPrepInfo"></small></div>
+        <div id="cbPrep" class="cbprep"></div>
+        <div id="cbDoneInfo" class="prline hidden"></div>
+        <div id="cbPrepBtns" class="pbtns"><button id="cbEditBtn" class="btn sub">기획 수정</button><button id="cbShow" class="btn">🎤 컴백 쇼케이스</button></div>
+        <button id="cbResAgain" class="btn hidden">첫 주 차트 다시 보기</button>
+      </div>
+      <div class="pbtns"><button id="cbDisco" class="btn sub">💿 디스코그래피</button><button id="cbClose" class="btn sub">닫기</button></div>
+    </div>
+  </div>
+
+  <!-- TASK X: 컴백 첫 주 차트 (7일 판매 막대는 코드 그림) -->
+  <div id="cbRes" class="overlay sheetbg hidden">
+    <div class="card cbrcard">
+      <div class="ribbon">FIRST WEEK</div>
+      <div class="cbrhead"><canvas id="cbrJk" class="cbjk" width="200" height="200" aria-label="앨범 재킷"></canvas><div class="cbsumt"><small id="cbrCon"></small><b id="cbrName"></b><span id="cbrSong"></span></div></div>
+      <div id="cbrPeak" class="shplace p1">음원 차트 1위</div>
+      <canvas id="cbrChart" class="cbrchart" width="880" height="380" aria-label="첫 주 판매량"></canvas>
+      <div class="stats">
+        <div class="stat pink"><small>음원</small><b id="cbrG1">-</b></div>
+        <div class="stat"><small>음반</small><b id="cbrG2">-</b></div>
+        <div class="stat"><small>화제성</small><b id="cbrG3">-</b></div>
+      </div>
+      <div id="cbrBest" class="shsong"></div>
+      <div id="cbrLine" class="prline"></div>
+      <div id="cbrRew" class="newaff"></div>
+      <div id="cbrEvent" class="evline hidden"></div>
+      <div class="pbtns"><button id="cbrDisco" class="btn">💿 디스코그래피</button><button id="cbrClose" class="btn sub">닫기</button></div>
+    </div>
+  </div>
+
+  <!-- TASK X: 디스코그래피 (발매한 앨범 선반, 재킷은 코드 그림) + 크게 보기 -->
+  <div id="disco" class="overlay sheetbg hidden">
+    <div class="card wide discocard">
+      <div class="ribbon">DISCOGRAPHY</div>
+      <div class="discohead"><div id="discoSub" class="tip"></div><button id="discoCab" class="spill pfcab">🏆 진열장</button></div>
+      <div id="discoGrid" class="discogrid"></div>
+      <button id="discoClose" class="btn sub">닫기</button>
+    </div>
+    <div id="discoView" class="overlay sheetbg discoview hidden">
+      <div class="card discovcard">
+        <canvas id="discoBig" class="discobig" width="480" height="480" aria-label="앨범 재킷 크게"></canvas>
+        <b id="dvName" class="srname"></b>
+        <small id="dvInfo" class="dvinfo"></small>
+        <div id="dvFaces" class="cbfaces"></div>
+        <button id="dvBack" class="btn sub">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASK Y: STAR AWARDS 결과 (부문마다 한 줄: 🏆 수상 / 노미네이트 + 내 점수 vs 수상 점수) -->
+  <div id="awRes" class="overlay sheetbg hidden">
+    <div class="card awrcard">
+      <div class="ribbon">STAR AWARDS</div>
+      <div id="awrYear" class="awryear"></div>
+      <div id="awrTotal" class="shplace p1">0관왕</div>
+      <div id="awrRows" class="awrrows"></div>
+      <div id="awrLine" class="prline"></div>
+      <div id="awrRew" class="newaff"></div>
+      <div id="awrEvent" class="evline hidden"></div>
+      <div class="pbtns"><button id="awCab" class="btn">🏆 진열장</button><button id="awClose" class="btn sub">닫기</button></div>
+    </div>
+  </div>
+
+  <!-- TASK Z: STAR ON AIR 결과 (최고 시청자 / 하트 / 고른 질문 / 보상) -->
+  <div id="oaRes" class="overlay sheetbg hidden">
+    <div class="card oarcard">
+      <div class="ribbon">STAR ON AIR</div>
+      <b id="oarName" class="srname"></b>
+      <div class="oarstats"><span><small>최고 시청자</small><b id="oarViewers"></b></span><span><small>보낸 하트</small><b id="oarHearts"></b></span></div>
+      <div id="oarPick" class="oarpick hidden"></div>
+      <div id="oarRew" class="newaff"></div>
+      <div id="oarEvent" class="evline hidden"></div>
+      <button id="oarClose" class="btn">닫기</button>
+    </div>
+  </div>
+
+  <!-- TASK AA: STAR 체육대회 팀 고르기 (4명, 처음 고른 멤버 = 주장) -->
+  <div id="spSel" class="overlay sheetbg hidden">
+    <div class="card wide cccard spcard">
+      <div class="ribbon">🏅 STAR 체육대회</div>
+      <div class="cctop"><b id="spToday">오늘 첫 대회 = 보상!</b><small id="spMedalTxt"></small></div>
+      <div id="spWhy" class="ccwhy hidden"></div>
+      <div class="evsec"><b>① 우리 팀</b><small id="spTeamInfo"></small></div>
+      <div id="spTeam" class="cblineup"></div>
+      <div id="spMems" class="schmems spmems"></div>
+      <div class="evsec"><b>② 종목</b><small>도움 되는 능력치 · 뛰는 멤버</small></div>
+      <div id="spEvents" class="spevents"></div>
+      <div class="evsec"><b>③ 오늘의 라이벌</b><small>5 / 3 / 2 / 1 점</small></div>
+      <div id="spRivals" class="sprivals"></div>
+      <div class="pbtns"><button id="spGo" class="btn">대회 시작!</button></div>
+      <button id="spClose" class="btn sub">닫기</button>
+    </div>
+  </div>
+
+  <!-- TASK AA: STAR 체육대회 결과 (메달 / 종합 순위 / MVP / 보상) -->
+  <div id="spRes" class="overlay sheetbg hidden">
+    <div class="card sprcard">
+      <div class="ribbon">STAR SPORTS DAY</div>
+      <div id="sprPlace" class="shplace p1">종합 1위</div>
+      <div id="sprMedals" class="sprmedals"></div>
+      <div id="sprTable" class="sprtable"></div>
+      <div id="sprMvp" class="sprmvp"></div>
+      <div id="sprLine" class="prline"></div>
+      <div id="sprRew" class="newaff"></div>
+      <div id="sprEvent" class="evline hidden"></div>
+      <button id="sprClose" class="btn">닫기</button>
+    </div>
+  </div>
+
+  <!-- TASK AB: STAR DIRECTOR 설정 (곡 / 센터 + 백댄서 / 세트 / 컨셉) -->
+  <div id="dirSel" class="overlay sheetbg hidden">
+    <div class="card wide cccard dircard">
+      <div class="ribbon">🎬 STAR DIRECTOR</div>
+      <div class="cctop"><b id="dirToday">오늘 첫 촬영 = 보상!</b><small>박자에 맞춰 컷을 부르는 MV 감독 모드</small></div>
+      <div id="dirWhy" class="ccwhy hidden"></div>
+      <div class="evsec"><b>① 곡</b><small>해금된 노래</small></div>
+      <div id="dirSongs" class="ccsongs dirsongs"></div>
+      <div class="evsec"><b>② 출연</b><small id="dirLineInfo"></small></div>
+      <div id="dirLineup" class="cblineup"></div>
+      <div id="dirMems" class="schmems dirmems"></div>
+      <div class="evsec"><b>③ 세트</b><small>시간대에 따라 하늘 · 빛이 바뀌어요</small></div>
+      <div id="dirSets" class="dirsets"></div>
+      <div class="evsec"><b>④ 컨셉</b><small>선택 · 색감 + 무늬</small></div>
+      <div id="dirConcepts" class="ccsongs dircons"></div>
+      <div class="pbtns"><button id="dirGo" class="btn">🎬 촬영 시작!</button></div>
+      <button id="dirClose" class="btn sub">닫기</button>
+    </div>
+  </div>
+
+  <!-- TASK AB: STAR DIRECTOR 결과 (랭크 / 조회수 / 베스트 컷 / 저장 · 다시 보기) -->
+  <div id="dirRes" class="overlay sheetbg hidden">
+    <div class="card drcard">
+      <div class="ribbon">🎬 MV 완성!</div>
+      <div class="drtop"><span id="drRank" class="drrank rA">A</span><span class="drnum"><b id="drScore">0점</b><small id="drViews"></small></span></div>
+      <canvas id="drBest" class="drbest" width="360" height="480"></canvas>
+      <div id="drCuts" class="drcuts"></div>
+      <div id="drLine" class="prline"></div>
+      <div id="drRew" class="newaff"></div>
+      <div id="drEvent" class="evline hidden"></div>
+      <div class="pbtns"><button id="drSave" class="btn">💾 앨범에 저장</button><button id="drReplay" class="btn sub">▶ 다시 보기</button></div>
+      <button id="drClose" class="btn sub">닫기</button>
+    </div>
+  </div>
+
+  <!-- TASK Y: 트로피 진열장 (트로피는 코드 그림 캔버스) + 크게 보기 -->
+  <div id="cabinet" class="overlay sheetbg hidden">
+    <div class="card wide cabcard">
+      <div class="ribbon">TROPHY CABINET</div>
+      <div id="cabSub" class="tip"></div>
+      <div id="cabShelves" class="cabshelves"></div>
+      <button id="cabClose" class="btn sub">닫기</button>
+    </div>
+    <div id="cabView" class="overlay sheetbg cabview hidden">
+      <div class="card cabvcard">
+        <canvas id="cabBig" class="cabbig" width="360" height="360" aria-label="트로피 크게"></canvas>
+        <b id="cvName" class="srname"></b>
+        <small id="cvInfo" class="dvinfo"></small>
+        <button id="cvBack" class="btn sub">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASK O: 포토 스튜디오 (사진은 게임 캔버스에 그림, 버튼만 DOM. 빈 곳은 캔버스로 터치가 지나감) -->
+  <div id="studio" class="overlay studio hidden">
+    <div class="stutop"><span class="stutitle">📸 PHOTO STUDIO</span><button id="stuClose" class="stux" aria-label="스튜디오 닫기">✕</button></div>
+    <div class="stupanel">
+      <div id="stuTabs" class="mtabs stutabs">
+        <button data-tab="bg" class="on">배경</button>
+        <button data-tab="pose">포즈</button>
+        <button data-tab="frame">프레임</button>
+        <button data-tab="sticker">스티커</button>
+      </div>
+      <div id="stuChips" class="stuchips"></div>
+      <div class="sturow">
+        <button id="stuDel" class="stuside" aria-label="고른 스티커 지우기" disabled>🗑<small>지우기</small></button>
+        <button id="stuShot" class="stushot" aria-label="셔터"><i></i></button>
+        <button id="stuAlbum" class="stuside" aria-label="사진 앨범">🖼<small>앨범 <b id="stuCnt">0</b></small></button>
+      </div>
+      <div class="stuhint">스티커: 드래그로 이동 · 휠 / 두 손가락으로 크기 · 탭해서 고르고 🗑</div>
+    </div>
+  </div>
+
+  <!-- TASK R: 숙소 라운지 (방 / 멤버는 게임 캔버스에 코드로 그림, 버튼만 DOM. 빈 곳은 캔버스로 터치가 지나감) -->
+  <div id="lounge" class="overlay lounge hidden">
+    <div class="lgtop"><button id="lgClose" class="stux" aria-label="라운지 닫기">✕</button><span class="stutitle">🛋 LOUNGE</span><span id="lgSlot" class="lgslot"></span></div>
+    <div id="lgHint" class="lghint">멤버를 탭해 보세요 · 좌우로 끌어서 방 둘러보기 · 소반을 탭하면 간식</div>
+  </div>
+
+  <!-- TASK O: 사진 앨범 (레시피를 다시 그린 썸네일) + 크게 보기 -->
+  <div id="stuGallery" class="overlay sheetbg hidden">
+    <div class="card wide stugal">
+      <div class="ribbon">PHOTO ALBUM</div>
+      <div id="stuGalSub" class="tip"></div>
+      <div id="stuGrid" class="stugrid"></div>
+      <button id="stuGalClose" class="btn sub">닫기</button>
+    </div>
+    <div id="stuView" class="overlay stuview hidden">
+      <div class="card stuvcard">
+        <canvas id="stuBig" width="480" height="640"></canvas>
+        <small id="stuViewCap" class="stucap"></small>
+        <div class="pbtns"><button id="stuPng" class="btn">PNG 저장</button><button id="stuDelPhoto" class="btn sub">삭제</button></div>
+        <button id="stuSns" class="btn stusns">SNS에 올리기</button>
+        <button id="stuViewBack" class="btn sub">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASK P: 팬스타그램 (멤버 SNS 피드). 사진은 전부 코드로 그림 (renderPhoto) -->
+  <div id="sns" class="overlay sheetbg hidden">
+    <div class="phone snsphone">
+      <div class="phead"><b>FANSTAGRAM</b></div>
+      <!-- TASK Z: 지금 라이브 방송 중 배너 (지금 시간대를 아직 안 봤을 때만) -->
+      <button id="snsLive" class="snslive hidden"><img alt=""><span><b>● LIVE 지금 방송 중</b><small></small></span><em>보러 가기 ›</em></button>
+      <div id="snsFeed" class="snsfeed"></div>
+      <button id="snsClose" class="btn sub">닫기</button>
+    </div>
+  </div>
+
+  <!-- TASK Q: 단독 콘서트 셋리스트 (곡 칩 3개 + 앵콜 고정, 티켓 모양 미리보기) -->
+  <div id="concert" class="overlay sheetbg hidden">
+    <div class="card wide cccard">
+      <div class="ribbon">SOLO CONCERT</div>
+      <div class="cctop"><b id="ccTk">🎫 콘서트 티켓 0장</b><small id="ccTime"></small></div>
+      <div id="ccWhy" class="ccwhy hidden"></div>
+      <div id="ccDiff" class="diffrow" role="radiogroup" aria-label="난이도"></div>
+      <div class="tip">곡 3개를 순서대로 탭 · 앵콜은 타이틀곡 고정</div>
+      <div id="ccSongs" class="ccsongs"></div>
+      <div class="ccstub">
+        <div class="ccsl">
+          <div class="ccsh"><b>STAR HUNTERS</b><small>SOLO CONCERT</small></div>
+          <ol id="ccStubList" class="ccset"></ol>
+        </div>
+        <div class="ccsr"><small>ADMIT ONE</small><em id="ccStubDiff" class="dpill d-normal">NORMAL</em><b id="ccStubDate"></b><i>🎫</i></div>
+      </div>
+      <div id="ccHist" class="cchist hidden"></div>
+      <div class="pbtns"><button id="ccGo" class="btn">공연 시작</button></div>
+      <button id="ccClose" class="btn sub">닫기</button>
+    </div>
+  </div>
+
+  <!-- TASK Q: 콘서트 결과 (티켓 모양 카드) -->
+  <div id="concertRes" class="overlay sheetbg hidden">
+    <div class="card crcard">
+      <div class="ribbon">THANK YOU!</div>
+      <div class="ccstub crstub">
+        <div class="ccsl">
+          <div class="ccsh"><b>STAR HUNTERS</b><small>SOLO CONCERT · <span id="crDate"></span></small></div>
+          <ol id="crSet" class="ccset crset"></ol>
+        </div>
+        <div class="ccsr"><small>SETLIST</small><em id="crDiff" class="dpill d-normal">NORMAL</em><b id="crEnc" class="crenc">ENCORE ✗</b><i>🎫</i></div>
+      </div>
+      <div class="stats">
+        <div class="stat pink"><small>TOTAL SCORE</small><b id="crScore">0</b></div>
+        <div class="stat"><small>MAX 열기</small><b id="crHype">0</b></div>
+      </div>
+      <div id="crFans" class="fanrow"></div>
+      <div id="crRew" class="newaff"></div>
+      <div id="crPrac" class="pracline hidden"></div>
+      <div id="crHist" class="cchist hidden"></div>
+      <div class="pbtns"><button id="crAgain" class="btn">셋리스트</button><button id="crClose" class="btn sub">닫기</button></div>
+    </div>
+  </div>
+
+  <!-- TASK S: 음악방송 출연 (곡 하나 + 난이도) -->
+  <div id="showSel" class="overlay sheetbg hidden">
+    <div class="card wide cccard">
+      <div class="ribbon">📺 STAR MUSIC</div>
+      <div class="cctop"><b id="shsTk">📺 출연권 0장</b><small id="shsWins">🏆 0</small></div>
+      <div id="shsInfo" class="shsinfo"></div>
+      <div id="shsWhy" class="ccwhy hidden"></div>
+      <div id="shsDiff" class="diffrow" role="radiogroup" aria-label="난이도"></div>
+      <div class="tip">무대에 올릴 곡 1개를 골라요 · 1위 후보 발표까지 생방송!</div>
+      <div id="shsSongs" class="ccsongs"></div>
+      <div id="shsRivals" class="shsrivals"></div>
+      <div class="pbtns"><button id="shsGo" class="btn">출연하기</button></div>
+      <button id="shsClose" class="btn sub">닫기</button>
+    </div>
+  </div>
+
+  <!-- TASK S: 음악방송 결과 -->
+  <div id="showRes" class="overlay sheetbg hidden">
+    <div class="card shcard">
+      <div class="ribbon">STAR MUSIC</div>
+      <div id="shrPlace" class="shplace p1">1위</div>
+      <div id="shrSong" class="shsong"></div>
+      <div id="shrCats" class="shcats"></div>
+      <div class="stats">
+        <div class="stat pink"><small>TOTAL</small><b id="shrTotal">0</b></div>
+        <div class="stat"><small>🏆 1위 트로피</small><b id="shrWins">0</b></div>
+      </div>
+      <div id="shrFans" class="fanrow"></div>
+      <div id="shrRew" class="newaff"></div>
+      <div id="shrPrac" class="pracline hidden"></div>
+      <div class="pbtns"><button id="shrAgain" class="btn">다시 출연</button><button id="shrClose" class="btn sub">닫기</button></div>
+    </div>
+  </div>
+
+  <!-- TASK M: 월드 투어 지도 (레그 카드 4장, 코드로 그린 점선 길 + 핀) -->
+  <div id="tour" class="overlay sheetbg hidden">
+    <div class="card wide tourcard">
+      <div class="ribbon">WORLD TOUR</div>
+      <div id="tourSum" class="tsum"></div>
+      <div id="tourLegs" class="tlegs"></div>
+      <button id="tourClose" class="btn sub">닫기</button>
+    </div>
+    <!-- 공연 카드 -->
+    <div id="tourStop" class="overlay tstopbg hidden">
+      <div class="card tstop">
+        <div id="tsLeg" class="ribbon">KOREA LEG</div>
+        <div id="tsSwatch" class="tsswatch"><div id="tsPens" class="tspens"></div></div>
+        <b id="tsCity" class="tscity"></b>
+        <div class="tsrow"><span id="tsCrowd" class="tchip"></span><em id="tsDiff" class="dpill d-normal"></em></div>
+        <div id="tsSong" class="tssong"></div>
+        <div class="tsgoal"><small>목표</small><b id="tsGoal"></b></div>
+        <div class="tsbest"><small>최고 기록</small><b id="tsStars" class="tsstars"></b></div>
+        <div id="tsWhy" class="tswhy hidden"></div>
+        <button id="tsGo" class="btn">공연 시작</button>
+        <button id="tsBack" class="btn sub">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 톡 (메신저): 대화 목록 → 채팅 -->
+  <div id="talk" class="overlay sheetbg hidden">
+    <div class="phone">
+      <div class="phead"><button id="talkBack" class="pback hidden" aria-label="목록으로">‹</button><b id="talkTitle">TALK</b></div>
+      <div id="talkList" class="tlist"></div>
+      <div id="talkChat" class="tchat hidden"><div id="talkLog" class="tlog"></div><div id="talkChoice" class="tchoice"></div></div>
+      <button id="talkClose" class="btn sub">닫기</button>
+    </div>
+  </div>
+
+  <!-- 스토리 목록 (유닛 1~3화 / 메인 스토리 다시 보기) -->
+  <div id="stList" class="overlay sheetbg hidden">
+    <div class="card wide">
+      <div class="ribbon">STORY</div>
+      <div id="stListTitle" class="h"></div>
+      <div id="stListTip" class="tip"></div>
+      <div id="stListRows" class="alist"></div>
+      <button id="stListClose" class="btn sub">닫기</button>
+    </div>
+  </div>
+
+  <!-- 스토리 장면 (비주얼 노벨): 코드로 그린 배경 + 초상화 2칸 + 대사 상자 -->
+  <div id="story" class="overlay story hidden">
+    <canvas id="stBg" width="540" height="960"></canvas>
+    <img id="stL" class="stp l hidden" alt="">
+    <img id="stR" class="stp r hidden" alt="">
+    <div class="sttop"><b id="stTitle"></b><button id="stAuto" class="stb">AUTO</button><button id="stSkip" class="stb">SKIP</button><button id="stClose" class="stb">닫기</button></div>
+    <div id="stBox" class="stbox"><em id="stName" class="stname"></em><canvas id="stBadge" class="stbadge hidden" width="192" height="192" aria-hidden="true"></canvas><p id="stText"></p><i class="stnext">▼</i></div>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <div class="card">
+      <div class="ribbon">PAUSE</div>
+      <div class="h">잠깐 쉬어요</div>
+      <button id="btnFx" class="tgl" aria-pressed="true"><span>연출</span><small>인트로 · 컷인 · 보스 등장</small><b>ON</b></button>
+      <button id="btnResume" class="btn">계속하기</button>
+      <button id="btnQuit" class="btn sub">로비로</button>
+    </div>
+  </div>
+
+  <div id="clear" class="overlay hidden">
+    <div class="card">
+      <!-- 센터 MVP 초상화 (연출 켜짐일 때만) -->
+      <div id="clearMvp" class="mvp hidden"><img alt=""><span class="mvpPill">MVP</span><b></b><span class="mvpsay"></span></div>
+      <div class="ribbon">CLEAR!</div>
+      <div class="h" id="clearTitle">STAGE CLEAR</div>
+      <div class="stats">
+        <div class="stat"><small>멤버</small><b id="clearCount">0</b></div>
+        <div class="stat"><small>처치</small><b id="clearKills">0</b></div>
+        <div class="stat pink"><small>하트</small><b id="clearReward">0</b></div>
+      </div>
+      <div id="clearFans" class="fanrow hidden"></div>
+      <div id="clearEvent" class="evline hidden"></div>
+      <div id="clearNew" class="newbox hidden"></div>
+      <div class="wallet">보유 <svg class="ic pink"><use href="#i-heart"/></svg> <b id="clearHearts">0</b></div>
+      <button id="upMembers" class="upg"><span class="k"><svg><use href="#i-users"/></svg></span><span class="t">데뷔 멤버 +3</span><span class="d" id="upMembersD"></span><span class="c" id="upMembersC"></span></button>
+      <button id="upPower" class="upg"><span class="k"><svg><use href="#i-fire"/></svg></span><span class="t">공격 파워 +20%</span><span class="d" id="upPowerD"></span><span class="c" id="upPowerC"></span></button>
+      <button id="upRate" class="upg"><span class="k"><svg><use href="#i-bolt"/></svg></span><span class="t">연사 개조 +12%</span><span class="d" id="upRateD"></span><span class="c" id="upRateC"></span></button>
+      <button id="btnNext" class="btn">다음 스테이지</button>
+    </div>
+  </div>
+
+  <div id="over" class="overlay hidden">
+    <div class="card">
+      <div class="ribbon red">GAME OVER</div>
+      <img src="assets/sprites/demon1.png" alt="">
+      <div class="h">멤버 전멸!</div>
+      <div class="stat wide"><small>도달 스테이지</small><b id="overStage">01</b></div>
+      <div class="tip">TIP · 빨간 − 게이트도 쏘면 숫자가 올라가요</div>
+      <button id="btnRetry" class="btn">다시 도전</button>
+      <button id="btnHome" class="btn sub">로비로</button>
+    </div>
+  </div>
+</div>
+<script src="members-data.js"></script>
+<script src="story-data.js"></script>
+<script src="game.js"></script>
+<script>if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { const s = document.createElement('script'); s.src = 'dev-reload.js'; document.body.appendChild(s); }</script>
+</body>
+</html>
