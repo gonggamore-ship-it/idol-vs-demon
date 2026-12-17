@@ -123,7 +123,8 @@
     // 공연장 영상 위 백댄서 2명 (각자 스테이지 클립, 없으면 코드 그림): 센터 양옆 조금 뒤 (작게 + 살짝 어둡게 = 뒤에 선 느낌)
     // 화면 좌표: 센터 발 ≈ 826 (영상 86%), 센터 키 ≈ 557. dx = 화면 가운데에서 거리, feet = 발 y, h = 키 (소품 포함)
     VENUE_BACK: { dx: 192, feet: 804, h: 392, dim: 0.22, glow: 0.4 },
-    VENUE_CAP_Y: 588, VENUE_FEVER_Y: 410,     // 공연장 영상일 때 FEVER 가사 자막 / 글자 y (센터 얼굴 아래)
+    // 공연장 영상일 때 글자 자리: 센터 얼굴은 멤버 키 (머리 위 소품) 에 따라 y 335~480 → 자막은 얼굴 아래, COMBO / FEVER 는 머리 위 LED 화면 자리
+    VENUE_CAP_Y: 588, VENUE_FEVER_Y: 266, VENUE_COMBO_Y: 158,
     CLIP_BEATS: 16,                           // 클립 한 바퀴 = 120BPM 16박 (8초). 곡 박자에 맞춰 위치를 끌어당김
     CLIP_SYNC_SEEK: 0.6,                      // 이 초보다 어긋나면 바로 이동, 아니면 속도를 살짝 조절
     CLIP_SYNC_NUDGE: 0.08,                    // 속도 조절 최대 ±8%
@@ -929,6 +930,8 @@
   }
   addEventListener('resize', resize); resize();
 
+  // 온라인 랭킹 (rank.js). 파일이 없거나 주소가 비어 있으면 아무 일도 안 함. 랭킹 오류로 게임이 멈추면 안 됨
+  const rankCall = (fn, ...a) => { try { if (window.RANK && window.RANK.on) window.RANK[fn](...a); } catch (e) { logOnce('rank', e); } };
   const store = {
     get(k, d) { try { const v = localStorage.getItem('idolz.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem('idolz.' + k, JSON.stringify(v)); } catch (e) { /* 저장 불가 환경 */ } },
@@ -1610,6 +1613,7 @@
     if (save.fx) startIntro(song);
     else setBanner(`STAGE ${String(save.stage).padStart(2, '0')}`, C.purple, 1.8, null, '데몬 떼가 몰려온다!');
     Sound.bgm(song);
+    rankCall('stageStart', save.stage); // 온라인 랭킹: 시작 토큰
   }
 
   // ───────── 연출 (뮤직쇼 인트로 / 킬링파트 / 보스 등장 / 피날레 / 게임오버 슬로모)
@@ -2262,6 +2266,7 @@
     showUnlocks(unlockedSongs().filter(id => !prevS.includes(id)), unlockedMembers().filter(id => !prevM.includes(id)), aff);
     showFanRow($('clearFans'), fans, r0, r1, x2);
     evLine($('clearEvent'), evr); // TASK V
+    $('clearRank').classList.add('hidden'); rankCall('stageEnd', st); // 온라인 랭킹 줄
     refreshShop(); $('clear').classList.remove('hidden'); focusTop($('btnNext'));
     Sound.bgm(lobbyTrack());
     if (top) setTimeout(() => { if (S.mode === 'clear') showTrophy(); }, 1000);
@@ -3175,7 +3180,7 @@
   // 화면 전부 닫기 (로비 애니메이션 / 영상 / MV 도 멈춤)
   function hideAll() {
     ['title', 'over', 'pause', 'clear', 'members', 'album', 'gacha', 'profile', 'cards', 'pcView',
-      'attend', 'mission', 'chart', 'trophy', 'liveSel', 'liveRes', 'talk', 'stList', 'tour', 'signRes', 'studio', 'stuGallery', 'sns', 'concert', 'concertRes', 'lounge', 'showSel', 'showRes', 'practiceSel', 'practiceRes', 'event', 'sched', 'schRes', 'cbPlan', 'cbRes', 'disco', 'awRes', 'cabinet', 'oaRes', 'spSel', 'spRes', 'dirSel', 'dirRes'].forEach(id => $(id).classList.add('hidden'));
+      'attend', 'mission', 'chart', 'trophy', 'liveSel', 'liveRes', 'talk', 'stList', 'tour', 'signRes', 'studio', 'stuGallery', 'sns', 'concert', 'concertRes', 'lounge', 'showSel', 'showRes', 'practiceSel', 'practiceRes', 'event', 'sched', 'schRes', 'cbPlan', 'cbRes', 'disco', 'awRes', 'cabinet', 'oaRes', 'spSel', 'spRes', 'dirSel', 'dirRes', 'rank'].forEach(id => $(id).classList.add('hidden'));
     TK.id = null; closeScene(true);
     closeMv(); lobbyShown(false);
   }
@@ -3194,6 +3199,7 @@
     setHero(true);
     refreshShop();
     refreshTourTitle(); // TASK M: 투어 칭호
+    rankCall('lobby'); // 온라인 랭킹 알약
     try { refreshSignPill(); } catch (e) { logOnce('signpill', e); } // TASK N: FAN SIGN 알약
     try { refreshLoungeBtn(); } catch (e) { logOnce('loungebtn', e); } // TASK R: 라운지 버튼 (멤버 2명 미만이면 흐리게)
     try { if (typeof EV_BY === 'object') refreshEventCard(); } catch (e) { /* 이벤트 모듈 초기화 전이면 다음에 */ } // TASK V: 이벤트 카드
@@ -4939,7 +4945,7 @@
     return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   }
   const noPopup = () => { try { return localStorage.getItem('ivdNoPopup') === '1'; } catch (e) { return false; } };
-  const POPUPS = ['members', 'album', 'gacha', 'profile', 'cards', 'pcView', 'mv', 'attend', 'mission', 'chart', 'liveSel', 'trophy', 'liveRes', 'tour', 'signRes', 'stuGallery', 'sns', 'concert', 'concertRes', 'showSel', 'showRes', 'practiceSel', 'practiceRes', 'event', 'sched', 'schRes', 'cbPlan', 'cbRes', 'disco'];
+  const POPUPS = ['members', 'album', 'gacha', 'profile', 'cards', 'pcView', 'mv', 'attend', 'mission', 'chart', 'liveSel', 'trophy', 'liveRes', 'tour', 'signRes', 'stuGallery', 'sns', 'concert', 'concertRes', 'showSel', 'showRes', 'practiceSel', 'practiceRes', 'event', 'sched', 'schRes', 'cbPlan', 'cbRes', 'disco', 'rank'];
   const anyPopupOpen = () => POPUPS.some(id => !$(id).classList.contains('hidden'));
 
   // ───────── 하트가 버튼에서 로비 하트 숫자로 날아감 (DOM, 끝나면 지움)
@@ -5393,6 +5399,7 @@
     danceSetup(song, cid, LV.encore ? 4 : 2); // TASK G: 안무 순서 + 백댄서 (그림은 뒤에서 로드). TASK Q 앵콜 = 백댄서 4명
     S.mode = mv ? 'mv' : LV.concert ? 'concert' : LV.show ? 'show' : 'live'; S.paused = false; S.drag = null; S.t = 0; S.shake = 0;
     Sound.setBoost(1); Sound.bgm(null); // 준비 시간엔 조용히, 0초에 곡 시작
+    if (S.mode === 'live' && !LV.auto && !LV.len) rankCall('liveStart', id, diff); // 온라인 랭킹: 시작 토큰
     return true;
   }
   function stopLive() { if (LV.on) { LV.on = false; Sound.setBoost(1); } LV.mv = false; LV.concert = false; LV.show = false; LV.encore = false; LV.len = 0; LV.tour = null; LV.goal = null; LV.theme = null; LV.cones = null; LV.sticks = null; MV.on = false; MV.paused = false; LV.down.fill(false); livePtr.clear(); }
@@ -5529,6 +5536,7 @@
     pracLine($('lrPrac'), pracK); // TASK U
     evLine($('lrEvent'), evr); // TASK V
     try { fillTourRes(tr); } catch (e) { logOnce('tourres', e); $('lrTour').classList.add('hidden'); }
+    $('lrRank2').classList.add('hidden'); if (!LV.auto && !LV.len) rankCall('liveEnd', LV.res); // 온라인 랭킹 줄
     $('liveRes').classList.remove('hidden'); focusTop($('lrClose'));
     if (fxOn()) shakeEl(rk, 'go');
     Sound.sfx('jingle_live');
@@ -5592,6 +5600,18 @@
       ctx.lineWidth = 4; ctx.strokeStyle = LANE_COL[l]; ctx.stroke();
       text(LANE_KEY[l], cx, HIT_Y + 1, 16, LANE_COL[l]);
     }
+    // FEVER: 가사 자막 (킬링파트 자막 상자 그대로) + 글자
+    // 공연장 영상이면 자막이 노트 길 위라서 노트보다 먼저 (뒤에) 그림, 아니면 예전처럼 맨 위에
+    const feverText = () => {
+      if (!(fev > 0)) return;
+      const idx = Math.floor(LV.feverT / LYRIC_T), line = LV.lyrics ? LV.lyrics[idx % LV.lyrics.length] : '♪ ♪ ♪';
+      const lk = (LV.feverT - idx * LYRIC_T) / 0.18;
+      // 공연장 영상이면 센터 얼굴을 가리지 않게 자막은 아래, 글자는 머리 위로
+      const capY = onVenue ? cf.VENUE_CAP_Y : 304, fevY = onVenue ? cf.VENUE_FEVER_Y : 392;
+      captionBox(line, capY, fev, lk < 1 ? 0.85 + 0.15 * ease(lk) : 1, '♪ FEVER');
+      ctx.globalAlpha = fev; text('FEVER!', W / 2, fevY + Math.sin(S.t * 10) * 3, 40, C.pink, { stroke: '#ffffff', lw: 8 }); ctx.globalAlpha = 1;
+    };
+    if (onVenue) feverText();
     // 노트 (롱노트 누르는 중이면 몸통이 판정선에서 줄어듦)
     const span = HIT_Y - LANE_TOP, tr = cf.LIVE_TRAVEL, yOf = t => HIT_Y - (t - te) / tr * span, N = LV.notes;
     for (let l = 0; l < 4; l++) { const n = LV.hold[l]; if (n) holdBody(l, HIT_Y, Math.max(LANE_TOP, yOf(n.end)), true); }
@@ -5612,21 +5632,13 @@
     ctx.globalAlpha = 1;
     // 콤보
     if (LV.combo >= 3) {
-      const s = 1 + Math.max(0, LV.comboPop) * 1.2;
-      ctx.globalAlpha = 0.92; text('COMBO', W / 2, 452, 16, C.purpleL, onVenue ? { wt: 700, stroke: '#ffffff', lw: 4 } : { wt: 700 });
-      ctx.save(); ctx.translate(W / 2, 498); ctx.scale(s, s); text(String(LV.combo), 0, 0, 54, C.purple, { stroke: '#ffffff', lw: 8 }); ctx.restore();
+      const s = 1 + Math.max(0, LV.comboPop) * 1.2, cy = onVenue ? cf.VENUE_COMBO_Y : 452; // 공연장 영상 = 센터 머리 위
+      ctx.globalAlpha = 0.92; text('COMBO', W / 2, cy, 16, C.purpleL, onVenue ? { wt: 700, stroke: '#ffffff', lw: 4 } : { wt: 700 });
+      ctx.save(); ctx.translate(W / 2, cy + 46); ctx.scale(s, s); text(String(LV.combo), 0, 0, 54, C.purple, { stroke: '#ffffff', lw: 8 }); ctx.restore();
       ctx.globalAlpha = 1;
     }
     drawAudience(beats, pulse);
-    // FEVER: 가사 자막 (킬링파트 자막 상자 그대로) + 글자
-    if (fev > 0) {
-      const idx = Math.floor(LV.feverT / LYRIC_T), line = LV.lyrics ? LV.lyrics[idx % LV.lyrics.length] : '♪ ♪ ♪';
-      const lk = (LV.feverT - idx * LYRIC_T) / 0.18;
-      // 공연장 영상이면 센터 얼굴 (y 290~370) 을 가리지 않게 자막 / 글자를 아래로
-      const capY = onVenue ? cf.VENUE_CAP_Y : 304, fevY = onVenue ? cf.VENUE_FEVER_Y : 392;
-      captionBox(line, capY, fev, lk < 1 ? 0.85 + 0.15 * ease(lk) : 1, '♪ FEVER');
-      ctx.globalAlpha = fev; text('FEVER!', W / 2, fevY + Math.sin(S.t * 10) * 3, 40, C.pink, { stroke: '#ffffff', lw: 8 }); ctx.globalAlpha = 1;
-    }
+    if (!onVenue) feverText();
     // HUD: 점수 / 곡 / 진행 / 일시정지 · 소리
     card(14, 16, 168, 58, 22);
     text('SCORE', 98, 32, 11, C.purpleL, { wt: 700 });

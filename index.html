@@ -118,6 +118,8 @@
       <span class="pic"><svg><use href="#i-play"/></svg></span>
       <span class="st"><b id="btnStartMain">LOADING</b><small id="btnStartSub">STAGE 01</small></span>
     </button>
+    <!-- 온라인 랭킹 (rank.js 에 서버 주소가 있을 때만 보임) -->
+    <button id="btnRank" class="lbrank hidden" aria-label="온라인 랭킹"><span class="rkcup">🏆</span><span class="rkbt"><b>RANKING</b><small id="btnRankT">도전!</small></span></button>
     <button id="btnLive" class="livebtn" aria-label="라이브 무대"><svg><use href="#i-mic"/></svg><span><b>LIVE</b><small>리듬</small></span></button>
     <!-- TASK M: 월드 투어 지도 (LIVE 버튼 바로 위) -->
     <button id="btnTour" class="tourbtn" aria-label="월드 투어"><span class="tglobe">🌏</span><b>WORLD TOUR</b></button>
@@ -381,6 +383,7 @@
       <div id="lrRew" class="newaff"></div>
       <div id="lrPrac" class="pracline hidden"></div>
       <div id="lrEvent" class="evline hidden"></div>
+      <button id="lrRank2" class="rkline hidden"></button>
       <!-- TASK M: 투어 공연일 때만 (도시 · ★ / 목표 달성 여부 / 보상 + 다음 공연 · 투어 맵) -->
       <div id="lrTour" class="lrtour hidden">
         <div class="lrth"><b id="lrTourT"></b><em id="lrTourG" class="tgres"></em></div>
@@ -888,6 +891,7 @@
       </div>
       <div id="clearFans" class="fanrow hidden"></div>
       <div id="clearEvent" class="evline hidden"></div>
+      <button id="clearRank" class="rkline hidden"></button>
       <div id="clearNew" class="newbox hidden"></div>
       <div class="wallet">보유 <svg class="ic pink"><use href="#i-heart"/></svg> <b id="clearHearts">0</b></div>
       <button id="upMembers" class="upg"><span class="k"><svg><use href="#i-users"/></svg></span><span class="t">데뷔 멤버 +3</span><span class="d" id="upMembersD"></span><span class="c" id="upMembersC"></span></button>
@@ -908,9 +912,36 @@
       <button id="btnHome" class="btn sub">로비로</button>
     </div>
   </div>
+
+  <!-- 온라인 랭킹: 순위표 + 닉네임 정하기 -->
+  <div id="rank" class="overlay sheetbg hidden">
+    <div class="card wide rkcard">
+      <div class="ribbon">RANKING</div>
+      <div id="rkBoard" class="rkbox">
+        <div class="rkme"><span><small>내 닉네임</small><b id="rkName"></b></span><button id="rkEdit" class="sbtn2">바꾸기</button></div>
+        <div id="rkTabs" class="diffrow"></div>
+        <div id="rkSongs" class="rksongs hidden"></div>
+        <div id="rkDiff" class="diffrow hidden"></div>
+        <div id="rkSub" class="tip rksub"></div>
+        <div id="rkList" class="rklist"></div>
+        <div id="rkMine" class="rkmine hidden"></div>
+        <button id="rkClose" class="btn sub">닫기</button>
+      </div>
+      <form id="rkForm" class="rkbox hidden" autocomplete="off">
+        <div id="rkFormT" class="h">닉네임 정하기</div>
+        <input id="rkInput" class="rkinput" type="text" maxlength="10" placeholder="2~10자" aria-label="닉네임" enterkeyhint="done" autocapitalize="off" spellcheck="false">
+        <div id="rkErr" class="rkerr" role="alert"></div>
+        <div class="tip">랭킹에 모두에게 보이는 이름이에요. 실명이나 연락처는 쓰지 마세요.<br>서버에는 닉네임과 점수만 저장돼요.</div>
+        <button id="rkOk" type="submit" class="btn">정하기</button>
+        <button id="rkBack" type="button" class="btn sub">취소</button>
+        <button id="rkDel" type="button" class="rkdel hidden">내 랭킹 기록 지우기</button>
+      </form>
+    </div>
+  </div>
 </div>
 <script src="members-data.js"></script>
 <script src="story-data.js"></script>
+<script src="rank.js"></script>
 <script src="game.js"></script>
 <script>if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { const s = document.createElement('script'); s.src = 'dev-reload.js'; document.body.appendChild(s); }</script>
 </body>

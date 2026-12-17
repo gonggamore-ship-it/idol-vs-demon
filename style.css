@@ -2066,3 +2066,53 @@ body.nofx .lbaw { animation: none; }
 .editthumb small { max-width: 100%; font-size: calc(var(--u) * 10); font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .editthumb .edel { position: absolute; top: calc(var(--u) * -4); right: calc(var(--u) * -4); min-width: calc(var(--u) * 22); height: calc(var(--u) * 22); border-radius: calc(var(--u) * 11); background: #fff; color: #8a7bb0; font-size: calc(var(--u) * 11); font-weight: 900; box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 4) rgba(60, 30, 110, .25); padding: 0 calc(var(--u) * 5); }
 .editthumb .edel.sure { background: #ff3b5c; color: #fff; }
+/* ───────── 온라인 랭킹 (rank.js) */
+.lbrank {
+  position: absolute; right: calc(var(--u) * 78); top: calc(var(--u) * 84); height: calc(var(--u) * 36); display: flex; align-items: center; gap: calc(var(--u) * 7);
+  padding: 0 calc(var(--u) * 14) 0 calc(var(--u) * 5); border-radius: calc(var(--u) * 20); background: #fff; color: var(--purple); text-align: left;
+  box-shadow: var(--shadow), inset 0 0 0 calc(var(--u) * 2) #ffd98a; white-space: nowrap;
+}
+.lbrank .rkcup { width: calc(var(--u) * 27); height: calc(var(--u) * 27); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: calc(var(--u) * 16); background: linear-gradient(135deg, #fff3cf, #ffd36b); }
+.lbrank .rkbt { display: flex; flex-direction: column; line-height: 1.15; }
+.lbrank b { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: calc(var(--u) * 13); letter-spacing: calc(var(--u) * .4); }
+.lbrank small { font-size: calc(var(--u) * 11); font-weight: 800; color: var(--pink); }
+.lbrank:active { transform: scale(.96); }
+/* 결과 카드의 랭킹 줄 */
+.rkline { font-size: calc(var(--u) * 13.5); font-weight: 800; color: #8a5a00; background: linear-gradient(90deg, #fff3cf, #ffe2a3); padding: calc(var(--u) * 7) calc(var(--u) * 16); border-radius: calc(var(--u) * 16); box-shadow: inset 0 0 0 calc(var(--u) * 2) #ffd27a; }
+.rkline.best { color: #fff; background: linear-gradient(90deg, #ffb933, #ff8a5f 55%, #ff5fa8); box-shadow: 0 calc(var(--u) * 4) calc(var(--u) * 12) rgba(255, 150, 60, .35); }
+.rkline.ask { color: #fff; background: var(--grad); box-shadow: 0 calc(var(--u) * 4) calc(var(--u) * 12) rgba(150, 70, 230, .3); }
+.rkline.wait, .rkline.off { color: #8a7bb0; background: var(--lav); box-shadow: none; }
+.rkline:disabled { cursor: default; }
+/* 순위표 시트 */
+#rank { z-index: 6; }
+.rkcard { max-height: calc(var(--u) * 900); }
+.rkbox { width: 100%; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 10); }
+.rkme { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 10); padding: calc(var(--u) * 8) calc(var(--u) * 10) calc(var(--u) * 8) calc(var(--u) * 16); border-radius: calc(var(--u) * 18); background: linear-gradient(135deg, #fff, #ffeef7); box-shadow: inset 0 0 0 calc(var(--u) * 2) #ffd6ea; }
+.rkme span { min-width: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 1); }
+.rkme small { font-size: calc(var(--u) * 11); font-weight: 700; color: #8a7bb0; }
+.rkme b { font-size: calc(var(--u) * 17); font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sbtn2 { flex: none; height: calc(var(--u) * 36); padding: 0 calc(var(--u) * 14); border-radius: calc(var(--u) * 18); background: var(--grad); color: #fff; font-size: calc(var(--u) * 13); font-weight: 800; }
+.rktab { --dc: var(--purple); --dg: var(--grad); font-family: inherit; font-weight: 800; letter-spacing: 0; }
+.rksongs { width: 100%; flex: none; display: flex; gap: calc(var(--u) * 6); overflow-x: auto; padding: calc(var(--u) * 2); scrollbar-width: none; }
+.rksongs::-webkit-scrollbar { display: none; }
+.rkchip { flex: none; height: calc(var(--u) * 34); padding: 0 calc(var(--u) * 13); border-radius: calc(var(--u) * 17); background: #fff; color: var(--purple); font-family: 'Fredoka', 'Pretendard', sans-serif; font-size: calc(var(--u) * 13); font-weight: 600; box-shadow: inset 0 0 0 calc(var(--u) * 2) var(--lav); }
+.rkchip.on { background: #ffe6f2; color: var(--pink); box-shadow: inset 0 0 0 calc(var(--u) * 2) var(--pink); }
+.rksub { font-size: calc(var(--u) * 12.5); }
+.rklist { width: 100%; height: calc(var(--u) * 436); overflow-y: auto; display: flex; flex-direction: column; gap: calc(var(--u) * 6); padding: calc(var(--u) * 3); }
+.rkrow { flex: none; }
+.rkrow em { font-size: calc(var(--u) * 14); }
+.rkrow.top.t2 em { background: linear-gradient(135deg, #dfe5f2, #a9b3cc); }
+.rkrow.top.t3 em { background: linear-gradient(135deg, #f0c09a, #c98552); }
+.rkrow .cn b { font-family: inherit; font-size: calc(var(--u) * 15); overflow: hidden; text-overflow: ellipsis; }
+.rkrow small { font-size: calc(var(--u) * 14); }
+.rkk { flex: none; font-style: normal; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: calc(var(--u) * 11); color: var(--purple); background: var(--lav); padding: calc(var(--u) * 2) calc(var(--u) * 8); border-radius: calc(var(--u) * 9); }
+.rkk.rS { color: #8a5a00; background: #ffe2a3; }
+.rkmine { width: 100%; padding: 0 calc(var(--u) * 3); }
+.rknote { margin: auto; padding: calc(var(--u) * 20); font-size: calc(var(--u) * 15); font-weight: 700; color: #8a7bb0; text-align: center; }
+/* 닉네임 */
+.rkinput { width: 100%; height: calc(var(--u) * 58); padding: 0 calc(var(--u) * 18); border: none; outline: none; border-radius: calc(var(--u) * 20); background: #fff; color: var(--ink); text-align: center; font-family: inherit; font-size: calc(var(--u) * 22); font-weight: 800; box-shadow: inset 0 0 0 calc(var(--u) * 3) var(--lavD); user-select: text; -webkit-user-select: text; }
+.rkinput:focus { box-shadow: inset 0 0 0 calc(var(--u) * 3) var(--purple); }
+.rkinput::placeholder { color: #c9bfe3; }
+.rkerr { min-height: calc(var(--u) * 20); font-size: calc(var(--u) * 14); font-weight: 800; color: var(--red); text-align: center; }
+.rkdel { font-size: calc(var(--u) * 13); font-weight: 700; color: #a99cc9; text-decoration: underline; padding: calc(var(--u) * 6); }
+body.nofx .rkrow { animation: none; }
